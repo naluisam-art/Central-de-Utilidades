@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Utilidades</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <div class="logo" onclick="mostrarSecao('inicio')">
+        <span class="logo-icone" aria-hidden="true">🧮</span>
+        <span class="logo-texto">Central de Utilidades</span>
+      </div>
+      <nav class="menu">
+        <button type="button" class="nav-link ativo" data-alvo="inicio" onclick="mostrarSecao('inicio')">Início</button>
+        <button type="button" class="nav-link" data-alvo="ferramentas" onclick="mostrarSecao('ferramentas')">Ferramentas</button>
+        <button type="button" class="nav-link" data-alvo="sobre" onclick="mostrarSecao('sobre')">Sobre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <!-- SEÇÃO INÍCIO / PAINEL PRINCIPAL -->
+    <section id="secao-inicio" class="secao ativa">
+      <div class="hero">
+        <div class="hero-texto">
+          <h1>Central de Utilidades</h1>
+          <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+          <div class="hero-linha"></div>
+        </div>
+        <div class="hero-ilustracao" aria-hidden="true">
+          <div class="ilustracao-card">
+            <span class="ilustra-calc">🧮</span>
+            <span class="ilustra-moedas">🪙</span>
+            <span class="ilustra-grafico">📊</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-ferramentas">
+        <article class="card-ferramenta borda-azul">
+          <div class="card-icone bg-azul">%</div>
+          <div class="card-info">
+            <h2>Calculadora de Descontos</h2>
+            <p>Descubra quanto você economiza em uma compra.</p>
+            <button type="button" class="btn-primario" onclick="abrirFerramenta('descontos')">Calcular Desconto &rsaquo;</button>
+          </div>
+        </article>
+
+        <article class="card-ferramenta borda-verde">
+          <div class="card-icone bg-verde">💳</div>
+          <div class="card-info">
+            <h2>Calculadora de Parcelas</h2>
+            <p>Calcule o valor das parcelas de uma compra.</p>
+            <button type="button" class="btn-primario" onclick="abrirFerramenta('parcelas')">Calcular Parcelas &rsaquo;</button>
+          </div>
+        </article>
+
+        <article class="card-ferramenta borda-roxo">
+          <div class="card-icone bg-roxo">📊</div>
+          <div class="card-info">
+            <h2>Simulador de Investimentos</h2>
+            <p>Simule o crescimento de um investimento ao longo do tempo.</p>
+            <button type="button" class="btn-primario" onclick="abrirFerramenta('investimentos')">Simular Investimento &rsaquo;</button>
+          </div>
+        </article>
+
+        <article class="card-ferramenta borda-laranja">
+          <div class="card-icone bg-laranja">👥</div>
+          <div class="card-info">
+            <h2>Divisor de Despesas</h2>
+            <p>Descubra quanto cada pessoa deve pagar em uma conta compartilhada.</p>
+            <button type="button" class="btn-primario" onclick="abrirFerramenta('despesas')">Dividir Despesas &rsaquo;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO FERRAMENTAS -->
+    <section id="secao-ferramentas" class="secao">
+      <div class="barra-superior-ferramenta">
+        <button type="button" class="btn-voltar" onclick="mostrarSecao('inicio')">&larr; Voltar para as ferramentas</button>
+        <div class="abas-ferramentas">
+          <button type="button" class="aba-btn ativa" data-ferramenta="descontos" onclick="abrirFerramenta('descontos')">Descontos</button>
+          <button type="button" class="aba-btn" data-ferramenta="parcelas" onclick="abrirFerramenta('parcelas')">Parcelas</button>
+          <button type="button" class="aba-btn" data-ferramenta="investimentos" onclick="abrirFerramenta('investimentos')">Investimentos</button>
+          <button type="button" class="aba-btn" data-ferramenta="despesas" onclick="abrirFerramenta('despesas')">Divisor de Despesas</button>
+        </div>
+      </div>
+
+      <!-- 1. CALCULADORA DE DESCONTOS -->
+      <div id="painel-descontos" class="painel-ferramenta ativo">
+        <div class="painel-grid">
+          <div class="painel-formulario">
+            <div class="painel-cabecalho">
+              <div class="card-icone bg-azul">%</div>
+              <div>
+                <h2>Calculadora de Descontos</h2>
+                <p>Descubra quanto você economiza em uma compra.</p>
+              </div>
+            </div>
+
+            <form id="form-descontos" novalidate>
+              <div class="campo-grupo">
+                <label for="desc-preco">Preço original (R$)</label>
+                <input type="number" id="desc-preco" step="0.01" min="0.01" placeholder="Ex.: 200,00" value="200">
+              </div>
+
+              <div class="campo-grupo">
+                <label for="desc-percentual">Desconto (%)</label>
+                <input type="number" id="desc-percentual" step="0.01" min="0" max="100" placeholder="Ex.: 15" value="15">
+              </div>
+
+              <p id="erro-descontos" class="mensagem-erro" role="alert"></p>
+              <button type="submit" class="btn-primario btn-bloco">Calcular Desconto</button>
+            </form>
+          </div>
+
+          <div class="painel-resultado">
+            <div class="resultado-topo">
+              <span class="check-icone">&#10003;</span>
+              <h3>Resultado</h3>
+            </div>
+            <div class="resultado-linhas">
+              <div class="linha-dado">
+                <span>Preço original:</span>
+                <strong id="res-desc-original">R$ 200,00</strong>
+              </div>
+              <div class="linha-dado">
+                <span id="res-desc-label">Desconto (15%):</span>
+                <strong id="res-desc-economizado">R$ 30,00</strong>
+              </div>
+            </div>
+            <div class="resultado-destaque">
+              <span>Preço final:</span>
+              <strong id="res-desc-final">R$ 170,00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. CALCULADORA DE PARCELAS -->
+      <div id="painel-parcelas" class="painel-ferramenta">
+        <div class="painel-grid">
+          <div class="painel-formulario">
+            <div class="painel-cabecalho">
+              <div class="card-icone bg-verde">💳</div>
+              <div>
+                <h2>Calculadora de Parcelas</h2>
+                <p>Calcule o valor das parcelas de uma compra.</p>
+              </div>
+            </div>
+
+            <form id="form-parcelas" novalidate>
+              <div class="campo-grupo">
+                <label for="parc-valor">Valor total da compra (R$)</label>
+                <input type="number" id="parc-valor" step="0.01" min="0.01" placeholder="Ex.: 1200,00" value="1200">
+              </div>
+
+              <div class="campo-grupo">
+                <label for="parc-qtd">Quantidade de parcelas</label>
+                <input type="number" id="parc-qtd" step="1" min="1" placeholder="Ex.: 6" value="6">
+              </div>
+
+              <p id="erro-parcelas" class="mensagem-erro" role="alert"></p>
+              <button type="submit" class="btn-primario btn-bloco">Calcular Parcelas</button>
+            </form>
+          </div>
+
+          <div class="painel-resultado">
+            <div class="resultado-topo">
+              <span class="check-icone">&#10003;</span>
+              <h3>Resultado</h3>
+            </div>
+            <div class="resultado-linhas">
+              <div class="linha-dado">
+                <span>Valor total:</span>
+                <strong id="res-parc-total">R$ 1.200,00</strong>
+              </div>
+              <div class="linha-dado">
+                <span>Quantidade de parcelas:</span>
+                <strong id="res-parc-qtd">6</strong>
+              </div>
+            </div>
+            <div class="resultado-destaque">
+              <span>Valor de cada parcela:</span>
+              <strong id="res-parc-valor">R$ 200,00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. SIMULADOR DE INVESTIMENTOS -->
+      <div id="painel-investimentos" class="painel-ferramenta">
+        <div class="painel-grid">
+          <div class="painel-formulario">
+            <div class="painel-cabecalho">
+              <div class="card-icone bg-roxo">📊</div>
+              <div>
+                <h2>Simulador de Investimentos</h2>
+                <p>Simule o crescimento de um investimento ao longo do tempo.</p>
+              </div>
+            </div>
+
+            <form id="form-investimentos" novalidate>
+              <div class="form-duas-colunas">
+                <div class="campo-grupo">
+                  <label for="inv-inicial">Investimento inicial (R$)</label>
+                  <input type="number" id="inv-inicial" step="0.01" min="0" placeholder="Ex.: 1000,00" value="1000">
+                </div>
+
+                <div class="campo-grupo">
+                  <label for="inv-aporte">Aporte mensal (R$)</label>
+                  <input type="number" id="inv-aporte" step="0.01" min="0" placeholder="Ex.: 200,00" value="200">
+                </div>
+
+                <div class="campo-grupo">
+                  <label for="inv-taxa">Taxa de rendimento mensal (%)</label>
+                  <input type="number" id="inv-taxa" step="0.01" min="0" placeholder="Ex.: 1,00" value="1">
+                </div>
+
+                <div class="campo-grupo">
+                  <label for="inv-meses">Período (meses)</label>
+                  <input type="number" id="inv-meses" step="1" min="1" placeholder="Ex.: 12" value="12">
+                </div>
+              </div>
+
+              <p id="erro-investimentos" class="mensagem-erro" role="alert"></p>
+              <button type="submit" class="btn-primario btn-bloco">Simular Investimento</button>
+            </form>
+          </div>
+
+          <div class="painel-resultado">
+            <div class="resultado-topo">
+              <span class="check-icone">&#10003;</span>
+              <h3>Resultado da Simulação</h3>
+            </div>
+            <div class="resultado-destaque">
+              <span>Saldo final:</span>
+              <strong id="res-inv-saldo">R$ 3.609,33</strong>
+            </div>
+            <div class="resultado-linhas">
+              <div class="linha-dado">
+                <span>Total investido:</span>
+                <strong id="res-inv-total">R$ 3.400,00</strong>
+              </div>
+              <div class="linha-dado">
+                <span>Rendimento obtido:</span>
+                <strong id="res-inv-rendimento" class="texto-verde">R$ 209,33</strong>
+              </div>
+            </div>
+            <div class="caixa-detalhes" id="res-inv-detalhes">
+              <p><strong>i</strong> Investimento inicial: R$ 1.000,00</p>
+              <p>Aportes (12 meses): R$ 2.400,00</p>
+              <p>Taxa de rendimento: 1,00% ao mês</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. DIVISOR DE DESPESAS -->
+      <div id="painel-despesas" class="painel-ferramenta">
+        <div class="painel-grid">
+          <div class="painel-formulario">
+            <div class="painel-cabecalho">
+              <div class="card-icone bg-laranja">👥</div>
+              <div>
+                <h2>Divisor de Despesas</h2>
+                <p>Descubra quanto cada pessoa deve pagar em uma conta compartilhada.</p>
+              </div>
+            </div>
+
+            <form id="form-adicionar-despesa" novalidate>
+              <div class="campo-grupo">
+                <label for="desp-descricao">Descrição e valor da despesa (R$)</label>
+                <div class="linha-adicionar">
+                  <input type="text" id="desp-descricao" placeholder="Descrição (ex.: Almoço)">
+                  <input type="number" id="desp-valor" step="0.01" min="0.01" placeholder="Ex.: 50,00">
+                  <button type="submit" class="btn-secundario">+ Adicionar</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="lista-despesas-box">
+              <span class="lista-titulo">Despesas incluídas</span>
+              <ul id="lista-despesas" class="lista-despesas"></ul>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="desp-pessoas">Quantidade de pessoas</label>
+              <input type="number" id="desp-pessoas" step="1" min="1" value="4">
+            </div>
+
+            <p id="erro-despesas" class="mensagem-erro" role="alert"></p>
+            <button type="button" id="btn-calcular-divisao" class="btn-primario btn-bloco">Dividir Despesas</button>
+          </div>
+
+          <div class="painel-resultado">
+            <div class="resultado-topo">
+              <span class="check-icone">&#10003;</span>
+              <h3>Resultado</h3>
+            </div>
+            <div class="resultado-linhas">
+              <div class="linha-dado">
+                <span>Total das despesas:</span>
+                <strong id="res-desp-total">R$ 300,00</strong>
+              </div>
+              <div class="linha-dado">
+                <span>Quantidade de pessoas:</span>
+                <strong id="res-desp-pessoas">4</strong>
+              </div>
+            </div>
+            <div class="resultado-destaque">
+              <span>Valor por pessoa:</span>
+              <strong id="res-desp-por-pessoa">R$ 75,00</strong>
+            </div>
+            <div class="caixa-detalhes">
+              <p><strong>i</strong> Detalhamento das despesas:</p>
+              <ul id="res-desp-detalhamento" class="lista-resumo-despesas"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE -->
+    <section id="secao-sobre" class="secao">
+      <div class="card-sobre">
+        <h2>Sobre o Projeto Integrador</h2>
+        <p>
+          A <strong>Central de Utilidades</strong> foi desenvolvida como Projeto Integrador da disciplina de
+          <strong>Programação Web I</strong> (Curso Técnico em Informática para Internet – IF Sudeste MG, Campus Barbacena).
+        </p>
+        <p>
+          A aplicação reúne quatro ferramentas práticas para cálculos financeiros e divisão de gastos cotidianos,
+          implementadas com HTML5, CSS3 e JavaScript puro (DOM, eventos, arrays, objetos e funções).
+        </p>
+        <p><strong>Desenvolvido por:</strong> Ana Luisa Moreira Soares</p>
+        <button type="button" class="btn-primario" onclick="mostrarSecao('inicio')">Acessar Ferramentas</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 &ndash; Central de Utilidades | Ana Luisa Moreira Soares</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
